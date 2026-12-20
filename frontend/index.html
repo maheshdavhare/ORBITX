@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#03060d" />
+    <title>ORBITX | Satellite Tracking System</title>
+  </head>
+
+  <body>
+    <div id="app">
+
+      <!-- TOP HEADER -->
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-icon">O</span>
+          <div>
+            <strong>ORBITX</strong>
+            <small>SPACE AWARENESS SYSTEM</small>
+          </div>
+        </div>
+
+        <div class="system-status" id="system-status">
+  <span class="status-dot" id="system-status-dot"></span>
+  <span id="system-status-text">CONNECTING</span>
+</div>
+      </header>
+
+      <!-- MAIN WORKSPACE -->
+      <main class="workspace">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+          <p class="section-label">MISSION CONTROL</p>
+
+          <button class="nav-item active" id="overview-button">
+            ◉ Overview
+          </button>
+
+          <button class="nav-item" id="catalogue-button">
+            ◎ Satellite Catalogue
+          </button>
+
+          <button class="nav-item" id="analysis-button">
+            ⌖ Orbital Analysis
+          </button>
+
+          <button class="nav-item" id="predictions-button">
+            ◷ Pass Predictions
+          </button>
+
+          <div class="sidebar-bottom">
+            <p class="section-label">SYSTEM</p>
+
+            <button class="nav-item" id="settings-button">
+              ⚙ Settings
+            </button>
+          </div>
+        </aside>
+
+
+        <!-- MAIN CONTENT AREA -->
+        <section class="main-area">
+
+          <!-- ================================= -->
+          <!-- OVERVIEW VIEW -->
+          <!-- ================================= -->
+
+          <div id="overview-view">
+
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">SPACE SITUATIONAL AWARENESS</p>
+                <h1>Orbital <span>Command Center</span></h1>
+                <p class="subtitle">
+                  Explore and monitor objects orbiting Earth.
+                </p>
+              </div>
+
+              <div class="live-badge">
+                <span class="status-dot"></span>
+                VISUALIZATION ACTIVE
+              </div>
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats">
+
+              <div class="stat-card">
+                <span>TRACKED OBJECTS</span>
+                <strong id="satellite-count">0</strong>
+                <small>Tracked satellites</small>
+              </div>
+
+              <div class="stat-card">
+  <span>AVERAGE ORBITAL ALTITUDE</span>
+  <strong id="average-altitude">—</strong>
+  <small>Across calculated satellite positions</small>
+</div>
+
+              <div class="stat-card">
+  <span>DATA SOURCE</span>
+  <strong id="data-source">—</strong>
+  <small id="data-source-detail">Waiting for satellite data</small>
+</div>
+
+            </div>
+
+
+            <!-- EARTH VISUALIZATION -->
+            <div class="earth-panel">
+
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">LIVE 3D ENVIRONMENT</span>
+                  <h2>Earth Visualization</h2>
+                </div>
+
+                <span class="panel-tag">3D GLOBE</span>
+              </div>
+
+              <div id="earth-view"></div>
+
+              <div class="earth-footer">
+                <span>
+                  <i class="legend-dot"></i>
+                  Satellite markers · Real satellite positions · SGP4
+                </span>
+
+                <span>
+                  DRAG TO EXPLORE · SCROLL TO ZOOM
+                </span>
+              </div>
+
+            </div>
+
+
+            <!-- SATELLITE DETAILS -->
+            <div class="satellite-details" id="satellite-details">
+
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">OBJECT IDENTIFICATION</span>
+                  <h2>Satellite Details</h2>
+                </div>
+
+                <span class="panel-tag">SELECTED OBJECT</span>
+              </div>
+
+              <div class="details-content">
+
+                <div class="detail-item">
+                  <span>SATELLITE NAME</span>
+                  <strong id="detail-name">No satellite selected</strong>
+                </div>
+
+                <div class="detail-item">
+                  <span>NORAD ID</span>
+                  <strong id="detail-norad">—</strong>
+                </div>
+
+                <div class="detail-item">
+                  <span>LATITUDE</span>
+                  <strong id="detail-latitude">—</strong>
+                </div>
+
+                <div class="detail-item">
+                  <span>LONGITUDE</span>
+                  <strong id="detail-longitude">—</strong>
+                </div>
+
+                <div class="detail-item">
+                  <span>ALTITUDE</span>
+                  <strong id="detail-altitude">—</strong>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+          <!-- END OVERVIEW VIEW -->
+
+
+          <!-- ================================= -->
+          <!-- SATELLITE CATALOGUE VIEW -->
+          <!-- ================================= -->
+
+          <section
+            class="navigation-view"
+            id="catalogue-view"
+            hidden
+          >
+
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">SPACE OBJECT DATABASE</p>
+                <h1>Satellite <span>Catalogue</span></h1>
+                <p class="subtitle">
+                  Browse and explore tracked orbital objects.
+                </p>
+              </div>
+            </div>
+
+
+            <!-- CATALOGUE DATABASE -->
+            <div class="earth-panel catalogue-panel">
+
+              <div class="panel-heading">
+                <h2>Satellite Database</h2>
+                <span class="panel-tag">LIVE CATALOGUE</span>
+              </div>
+
+
+              <!-- SEARCH AND FILTERS -->
+              <div class="catalogue-toolbar">
+
+                <input
+                  type="search"
+                  id="catalogue-search"
+                  placeholder="Search satellite name or NORAD ID..."
+                />
+
+                <select id="orbit-filter">
+                  <option value="ALL">All Orbit Types</option>
+                  <option value="LEO">LEO</option>
+                  <option value="MEO">MEO</option>
+                  <option value="GEO">GEO</option>
+                  <option value="HEO">HEO</option>
+                  <option value="Other">Other</option>
+                  <option value="Unknown">Unknown</option>
+                </select>
+
+                <select id="catalogue-sort">
+                  <option value="NAME">Sort by Name</option>
+                  <option value="NORAD">Sort by NORAD ID</option>
+                  <option value="ALTITUDE">Sort by Altitude</option>
+                </select>
+
+              </div>
+
+
+              <!-- RESULTS COUNT -->
+              <div class="catalogue-summary">
+                <span id="catalogue-result-count">
+                  Loading satellites...
+                </span>
+              </div>
+
+
+              <!-- SATELLITE TABLE -->
+              <div class="catalogue-table-wrapper">
+
+                <table class="catalogue-table">
+
+                  <thead>
+                    <tr>
+                      <th>Satellite Name</th>
+                      <th>NORAD ID</th>
+                      <th>Orbit</th>
+                      <th>Altitude</th>
+                      <th>Latitude</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="catalogue-table-body">
+                    <tr>
+                      <td colspan="6">
+                        Loading satellite data...
+                      </td>
+                    </tr>
+                  </tbody>
+
+                </table>
+
+              </div>
+
+
+              <!-- PAGINATION -->
+              <div
+                id="catalogue-pagination"
+                class="catalogue-pagination"
+              ></div>
+
+            </div>
+
+
+            <!-- SELECTED SATELLITE DETAILS -->
+            <div
+              class="satellite-details catalogue-details"
+              id="catalogue-details"
+              hidden
+            >
+
+              <div class="panel-heading">
+                <h2>Selected Satellite</h2>
+                <span class="panel-tag">OBJECT DETAILS</span>
+              </div>
+
+              <div class="details-content">
+
+                <div class="detail-item">
+                  <span>SATELLITE NAME</span>
+                  <strong id="catalogue-detail-name">—</strong>
+                </div>
+
+                <div class="detail-item">
+                  <span>NORAD ID</span>
+                  <strong id="catalogue-detail-norad">—</strong>
+                </div>
+
+                <div class="detail-item">
+                  <span>ORBIT TYPE</span>
+                  <strong id="catalogue-detail-orbit">—</strong>
+                </div>
+
+                <div class="detail-item">
+                  <span>ALTITUDE</span>
+                  <strong id="catalogue-detail-altitude">—</strong>
+                </div>
+
+                <div class="detail-item">
+                  <span>LATITUDE</span>
+                  <strong id="catalogue-detail-latitude">—</strong>
+                </div>
+
+                <div class="detail-item">
+                  <span>LONGITUDE</span>
+                  <strong id="catalogue-detail-longitude">—</strong>
+                </div>
+
+              </div>
+
+            </div>
+
+          </section>
+          <!-- END SATELLITE CATALOGUE VIEW -->
+
+
+          <!-- ================================= -->
+          <!-- ORBITAL ANALYSIS VIEW -->
+          <!-- ================================= -->
+
+<section class="navigation-view" id="analysis-view" hidden>
+
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">ORBITAL INTELLIGENCE</p>
+      <h1>Orbital <span>Analysis</span></h1>
+      <p class="subtitle">
+        Examine real satellite orbital information.
+      </p>
+    </div>
+  </div>
+
+  <div class="earth-panel orbital-panel">
+
+    <div class="panel-heading">
+      <h2>Satellite Orbital Explorer</h2>
+      <span class="panel-tag">SGP4 ORBITAL DATA</span>
+    </div>
+
+    <div class="orbital-search-area">
+      <label for="orbital-search">
+        SEARCH SATELLITE
+      </label>
+
+      <input
+        type="search"
+        id="orbital-search"
+        placeholder="Enter satellite name or NORAD ID..."
+        autocomplete="off"
+      />
+
+      <div
+        id="orbital-search-results"
+        class="orbital-search-results"
+      ></div>
+
+      <p class="orbital-help">
+        Search and select a satellite to examine its orbital parameters.
+      </p>
+    </div>
+
+  </div>
+
+  <div
+    id="orbital-details"
+    class="satellite-details orbital-details"
+    hidden
+  ></div>
+
+</section>
+
+          <!-- END ORBITAL ANALYSIS VIEW -->
+
+
+          <!-- ================================= -->
+          <!-- PASS PREDICTIONS VIEW -->
+          <!-- ================================= -->
+
+          
+<section class="navigation-view" id="predictions-view" hidden>
+
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">SATELLITE VISIBILITY TRACKING</p>
+      <h1>Pass <span>Predictions</span></h1>
+      <p class="subtitle">
+        Calculate upcoming satellite passes for your observation location.
+      </p>
+    </div>
+    <span class="live-badge">SGP4 PREDICTION</span>
+  </div>
+
+  <div class="earth-panel prediction-panel">
+
+    <div class="panel-heading">
+      <h2>Observer Configuration</h2>
+      <span class="panel-tag">LOCATION SETTINGS</span>
+    </div>
+
+    <div class="prediction-form">
+
+      <label>
+        Observer Location
+        <input id="observer-city" type="text" value="Pune, Maharashtra" />
+      </label>
+
+      <label>
+        Latitude (°)
+        <input id="observer-latitude" type="number"
+          value="18.5204" step="any" min="-90" max="90" />
+      </label>
+
+      <label>
+        Longitude (°)
+        <input id="observer-longitude" type="number"
+          value="73.8567" step="any" min="-180" max="180" />
+      </label>
+
+      <label>
+        Observer Height (km)
+        <input id="observer-height" type="number"
+          value="0.56" step="any" min="-0.5" max="10" />
+      </label>
+
+      <button id="detect-location" class="settings-action" type="button">
+        Detect My Location
+      </button>
+
+    </div>
+
+    <div class="panel-heading">
+      <h2>Satellite Selection</h2>
+      <span class="panel-tag">OBJECT TRACKING</span>
+    </div>
+
+    <div class="prediction-form">
+
+      <label>
+        Search Satellite
+        <input id="pass-satellite-search" type="search"
+          placeholder="Search name or NORAD ID..." autocomplete="off" />
+      </label>
+
+      <div id="pass-search-results" class="pass-search-results"></div>
+
+      <div id="pass-selected-satellite" class="pass-selected-satellite">
+        No satellite selected
+      </div>
+
+      <label>
+        Prediction Window
+        <select id="pass-window">
+          <option value="24">Next 24 hours</option>
+          <option value="48">Next 48 hours</option>
+          <option value="72">Next 72 hours</option>
+        </select>
+      </label>
+
+      <label>
+        Minimum Elevation
+        <select id="pass-min-elevation">
+          <option value="5">5°</option>
+          <option value="10" selected>10°</option>
+          <option value="20">20°</option>
+          <option value="30">30°</option>
+        </select>
+      </label>
+
+      <button id="calculate-passes" class="settings-action" type="button">
+        Calculate Upcoming Passes
+      </button>
+
+    </div>
+
+    <div id="pass-status" class="pass-status">
+      Select a satellite to calculate its upcoming passes.
+    </div>
+
+  </div>
+
+  <div class="earth-panel prediction-results-panel">
+
+    <div class="panel-heading">
+      <h2>Upcoming Satellite Passes</h2>
+      <span class="panel-tag">PREDICTION RESULTS</span>
+    </div>
+
+    <div class="catalogue-table-wrapper">
+      <table class="catalogue-table">
+        <thead>
+          <tr>
+            <th>PASS</th>
+            <th>AOS (UTC)</th>
+            <th>MAX ELEVATION</th>
+            <th>LOS (UTC)</th>
+            <th>DURATION</th>
+          </tr>
+        </thead>
+        <tbody id="pass-results-body">
+          <tr>
+            <td colspan="5">Select a satellite to begin.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</section>
+
+          <!-- END PASS PREDICTIONS VIEW -->
+
+
+        </section>
+        <!-- END MAIN CONTENT AREA -->
+
+      </main>
+      <!-- END MAIN WORKSPACE -->
+
+    </div>
+    <!-- END APP -->
+
+
+    <!-- ================================= -->
+    <!-- SETTINGS PANEL -->
+    <!-- ================================= -->
+
+    <div class="settings-overlay" id="settings-overlay">
+
+      <div class="settings-panel">
+
+        <div class="settings-header">
+          <div>
+            <span class="eyebrow">CONFIGURATION</span>
+            <h2>System Settings</h2>
+          </div>
+
+          <button
+            id="close-settings"
+            class="close-settings"
+            type="button"
+          >
+            ✕
+          </button>
+        </div>
+
+
+        <!-- GLOBE CONTROLS -->
+        <div class="settings-section">
+
+          <h3>Globe Controls</h3>
+
+          <label class="setting-row">
+            <span>Auto Rotation</span>
+
+            <input
+              type="checkbox"
+              id="auto-rotation-toggle"
+              checked
+            />
+          </label>
+
+          <label class="setting-row">
+            <span>Rotation Speed</span>
+
+            <input
+              type="range"
+              id="rotation-speed"
+              min="0.0001"
+              max="0.003"
+              step="0.0001"
+              value="0.0005"
+            />
+          </label>
+
+          <button
+            id="reset-globe"
+            class="settings-action"
+            type="button"
+          >
+            Reset Globe View
+          </button>
+
+        </div>
+
+
+        <!-- VISUAL APPEARANCE -->
+        <div class="settings-section">
+
+          <h3>Visual Appearance</h3>
+
+          <label class="setting-row">
+            <span>Cloud Layer</span>
+
+            <input
+              type="checkbox"
+              id="cloud-toggle"
+              checked
+            />
+          </label>
+
+          <label class="setting-row">
+            <span>Atmosphere</span>
+
+            <input
+              type="checkbox"
+              id="atmosphere-toggle"
+              checked
+            />
+          </label>
+
+          <label class="setting-row">
+            <span>Satellite Marker Size</span>
+
+            <input
+              type="range"
+              id="marker-size"
+              min="0.004"
+              max="0.025"
+              step="0.001"
+              value="0.009"
+            />
+          </label>
+
+        </div>
+
+
+        <!-- SETTINGS FOOTER -->
+        <div class="settings-footer">
+
+          <button
+            id="reset-settings"
+            class="settings-action"
+            type="button"
+          >
+            Reset All Settings
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+    <!-- END SETTINGS PANEL -->
+
+
+    <!-- MAIN JAVASCRIPT -->
+    <script type="module" src="/src/main.js"></script>
+
+  </body>
+</html>
