@@ -9,7 +9,7 @@ import {
 } from 'satellite.js'
 
 const CATALOGUE_URL =
-  'http://localhost:8080/api/satellites/catalogue'
+  'https://orbitx-backend-6159.onrender.com/api/satellites/catalogue'
 
 // Parse CSV fields, including quoted values
 function parseCSVLine(line) {
